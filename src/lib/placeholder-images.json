@@ -1,0 +1,46 @@
+{
+  "placeholderImages": [
+    {
+      "id": "class-5-icon",
+      "description": "Icon for 5th class",
+      "imageUrl": "https://images.unsplash.com/photo-1709233558614-64e753e94999?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxudW1iZXIlMjBmaXZlfGVufDB8fHx8MTc2NDc2Mzk5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number five"
+    },
+    {
+      "id": "class-6-icon",
+      "description": "Icon for 6th class",
+      "imageUrl": "https://images.unsplash.com/photo-1586734043001-470d41158383?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bnVtYmVyJTIwc2l4fGVufDB8fHx8MTc2NDc2Mzk5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number six"
+    },
+    {
+      "id": "class-7-icon",
+      "description": "Icon for 7th class",
+      "imageUrl": "https://images.unsplash.com/photo-1687842866200-9975ea78eb7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxudW1iZXIlMjBzZXZlbnxlbnwwfHx8fDE3NjQ3NjM5OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number seven"
+    },
+    {
+      "id": "class-8-icon",
+      "description": "Icon for 8th class",
+      "imageUrl": "https://images.unsplash.com/photo-1758402477497-420f9ea3db4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxudW1iZXIlMjBlaWdodHxlbnwwfHx8fDE3NjQ3NjM5OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number eight"
+    },
+    {
+      "id": "class-9-icon",
+      "description": "Icon for 9th class",
+      "imageUrl": "https://images.unsplash.com/photo-1660684470385-2a062d528b08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxudW1iZXIlMjBuaW5lfGVufDB8fHx8MTc2NDc2Mzk5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number nine"
+    },
+    {
+      "id": "class-10-icon",
+      "description": "Icon for 10th class",
+      "imageUrl": "https://images.unsplash.com/photo-1584392282358-0334b7494872?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxudW1iZXIlMjB0ZW58ZW58MHx8fHwxNzY0NzYzOTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "number ten"
+    },
+    {
+      "id": "profile-avatar",
+      "description": "Default profile avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQ3NTM4NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "Student": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Student",
+      "type": "object",
+      "description": "Represents a student using the Next Jen Learner app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the student entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The student's name."
+        },
+        "className": {
+          "type": "string",
+          "description": "The student's class (e.g., 5th, 6th, 7th)."
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "The name of the student's school."
+        },
+        "coins": {
+          "type": "number",
+          "description": "Number of coins earned by the student."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "The student's current daily test-taking streak."
+        },
+        "lastTestDate": {
+          "type": "string",
+          "description": "The date of the last test taken by the student (YYYY-MM-DD)."
+        },
+        "rank": {
+          "type": "number",
+          "description": "The student's rank in their class leaderboard."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "className",
+        "schoolName"
+      ]
+    },
+    "Test": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Test",
+      "type": "object",
+      "description": "Represents a test or quiz available in the app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the test entity."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject of the test (e.g., Math, Science, English)."
+        },
+        "testName": {
+          "type": "string",
+          "description": "The name of the test (e.g., Chapter 1 - Fractions Quiz)."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the test (e.g., Easy, Medium, Hard)."
+        },
+        "classNames": {
+          "type": "array",
+          "description": "The valid class names for this test",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "testName",
+        "difficulty",
+        "classNames"
+      ]
+    },
+    "TestResult": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TestResult",
+      "type": "object",
+      "description": "Represents the result of a student taking a test.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the test result entity."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to Student. (Relationship: Student 1:N TestResult)"
+        },
+        "testId": {
+          "type": "string",
+          "description": "Reference to Test. (Relationship: Test 1:N TestResult)"
+        },
+        "score": {
+          "type": "number",
+          "description": "The student's score on the test."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "The student's score as a percentage."
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "The date and time the test was taken.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "testId",
+        "score",
+        "percentage",
+        "dateTime"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "students/{studentId}",
+        "definition": {
+          "entityName": "Student",
+          "schema": {
+            "$ref": "#/backend/entities/Student"
+          },
+          "description": "Stores student profile information. The studentId is the same as the user's UID from Firebase Authentication.",
+          "params": [
+            {
+              "name": "studentId",
+              "description": "The unique identifier of the user, matching the Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "tests/{testId}",
+        "definition": {
+          "entityName": "Test",
+          "schema": {
+            "$ref": "#/backend/entities/Test"
+          },
+          "description": "Stores the definitions for all available tests.",
+          "params": [
+            {
+              "name": "testId",
+              "description": "The unique identifier for the test."
+            }
+          ]
+        }
+      },
+      {
+        "path": "students/{studentId}/performance/{resultId}",
+        "definition": {
+          "entityName": "TestResult",
+          "schema": {
+            "$ref": "#/backend/entities/TestResult"
+          },
+          "description": "Stores the results of tests taken by a specific student.",
+          "params": [
+            {
+              "name": "studentId",
+              "description": "The unique identifier of the user, matching the Firebase Auth UID."
+            },
+            {
+              "name": "resultId",
+              "description": "The unique identifier for the test result."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

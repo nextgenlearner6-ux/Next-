@@ -1,0 +1,38 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      // Use exists() to avoid errors if the document doesn't exist yet during signup.
+      return isSignedIn() && exists(/databases/$(database)/documents/students/$(request.auth.uid)) && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.name == 'Hafiz Taufique';
+    }
+
+    match /students/{studentId} {
+      allow get: if isSignedIn();
+      // IMPORTANT: Only admins can list all students.
+      // Leaderboard and other features should use specific, constrained queries that are allowed by 'get' rules on individual documents, not by a broad 'list' rule.
+      allow list: if isAdmin(); 
+      allow write: if isOwner(studentId);
+    }
+
+    match /students/{studentId}/{document=**} {
+      allow read, write: if isOwner(studentId) || isAdmin();
+    }
+    
+    match /tests/{testId} {
+      allow read: if isSignedIn();
+      allow write: if false; // No one should be able to write to the tests collection from the client.
+    }
+  }
+}
+
+    
